@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>أجب واربح قسيمة</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: "Tajawal", sans-serif;
+        background: linear-gradient(-45deg, #020024, #090979, #6a00ff, #00d4ff);
+        background-size: 400% 400%;
+        animation: gradientBG 10s ease infinite;
+        min-height: 100vh; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        padding: 20px;
+    }
+
+    @keyframes gradientBG {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .card {
+        background: rgba(0, 0, 0, 0.75); 
+        width: 100%;
+        max-width: 500px;
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        text-align: center;
+        position: relative;
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin: auto; 
+    }
+
+    .logos-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 20px; 
+    }
+
+    .logo {
+        height: 80px;
+        width: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+    }
+
+    .x-divider {
+        font-size: 25px;
+        color: #fff;
+        font-weight: bold;
+        opacity: 0.8;
+    }
+
+    h2 {
+        color: #fff;
+        margin-bottom: 15px;
+        font-size: 1.6rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    p#question {
+        font-size: 1.2rem;
+        font-weight: 600; 
+        margin-top: 20px; 
+        line-height: 1.6;
+        color: #e0e0e0;
+    }
+
+    input {
+        width: 100%;
+        padding: 15px;
+        margin-top: 25px;
+        border-radius: 12px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        outline: none;
+        font-size: 18px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-family: "Tajawal", sans-serif;
+    }
+    
+    input:focus {
+        border-color: #00d4ff;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    button#submitBtn {
+        width: 100%;
+        padding: 15px;
+        margin-top: 20px;
+        background: linear-gradient(45deg, #6a00ff, #00d4ff);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    button#submitBtn:disabled {
+        background: #555;
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+
+    button#submitBtn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(106, 0, 255, 0.6);
+    }
+
+    #reward {
+        display: none; 
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-top: 10px;
+        animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+
+    #reward img {
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 0 25px rgba(0, 212, 255, 0.5); 
+        margin-bottom: 15px;
+    }
+
+    .congrats-text {
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: #00d4ff;
+        margin-bottom: 5px;
+    }
+
+    @keyframes popIn {
+        from {transform: scale(0.8); opacity: 0;}
+        to {transform: scale(1); opacity: 1;}
+    }
+
+    /* Messages */
+    #outMessage, #wonBeforeMessage, #loadingMessage {
+        font-weight: bold;
+        margin-top: 20px;
+        font-size: 18px;
+        display: none;
+    }
+
+    #outMessage { color: #ff4757; }
+    #wonBeforeMessage { color: #f1c40f; }
+    #loadingMessage { color: #00d4ff; }
+
+    /* تنسيق زر إعادة الضبط */
+    #resetBtn {
+        display: block; /* يظهر دائماً للمطور */
+        margin: 30px auto 0;
+        background: rgba(255, 255, 255, 0.1);
+        color: #aaa;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 8px 15px;
+        font-size: 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #resetBtn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+    }
+
+    @media (max-width: 500px) {
+        .card { padding: 30px 20px; }
+        .logo { height: 60px; }
+        h2 { font-size: 1.3rem; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    
+    <div class="logos-header" id="logosHeader">
+        <img src="technet.jpg" alt="شعار النادي" class="logo">
+        <span class="x-divider">X</span>
+        <img src="magna.jpg" alt="شعار القهوة" class="logo">
+    </div>
+
+    <h2 id="gameTitle">🎁 أجب واربح القسيمة</h2>
+
+    <p id="question"></p>
+
+    <input type="text" id="answer" placeholder="اكتب حرف الإجابة (أ، ب، ج، د)">
+    
+    <button id="submitBtn">تحقق من الإجابة</button>
+    <p id="loadingMessage">⏳ جاري التحقق من التوفر...</p>
+
+    <div id="reward">
+        <div class="congrats-text">🎉 إجابة صحيحة!</div>
+        <img src="coupon3.png" alt="القسيمة">
+    </div>
+
+    <p id="outMessage">❌ عذراً، لقد نفدت جميع القسائم!</p>
+    <p id="wonBeforeMessage">⚠️ لقد حصلت على قسيمة سابقًا.</p>
+
+    <button id="resetBtn">🔄 إعادة ضبط (للمطور)</button>
+</div>
+
+<script>
+window.onload = function() {
+    
+    // Check Local Storage
+    if (localStorage.getItem("alreadyWon") === "true") {
+        hideGame();
+        document.getElementById("wonBeforeMessage").style.display = "block";
+    }
+
+    const questions = [
+        { q: "قدّامك مجموعة حسابات علّقت على خبر معيّن بنفس الجملة تقريبًا، وفي نفس الوقت، وبأسلوب كتابة واحد. أي من التالي يعتبر أقوى مؤشر إنهم ذباب إلكتروني؟<br>أ) اختلاف أسلوب الكتابة بين الحسابات<br>ب) تكرار الجمل نفسها بنسخ-لصق في وقت متقارب<br>ج) وجود صور شخصية حقيقية في الحسابات<br>د) تفاعل منخفض على منشوراتهم القديمة", a: "ب" },
+        { q: "ما دور الوعي الرقمي في المجتمع السعودي في الحد من تأثير الحملات التضليلية؟<br>أ) زيادة انتشار الشائعات<br>ب) تمييز الأخبار المضللة والحد من تأثيرها<br>ج) إضعاف مهارات البحث عند المستخدم<br>د) تقليل استخدام المنصات الرقمية", a: "ب" },
+        { q: "ما العوامل التي تجعل بعض المواضيع أكثر عرضة لهجمات الذباب الإلكتروني محلياً؟<br>أ) عدم اهتمام الجمهور بالموضوع<br>ب) وضوح المعلومات وتوفرها<br>ج) حساسية الموضوع وارتفاع النقاش حوله<br>د) قلة المتفاعلين معه", a: "ج" },
+        { q: "كيف يتأثر الطلاب بالذباب الإلكتروني أثناء بحثهم عن المعلومات في المنصات الرقمية؟<br>أ) يحصلون دائمًا على معلومات دقيقة<br>ب) يكتسبون مهارات تحليل أعلى<br>ج) يقل اعتمادهم على الإنترنت<br>د) قد يتعرضون لمعلومات غير موثوقة تؤثر على فهمهم", a: "د" },
+        { q: "هل يمكن للذكاء الاصطناعي التعرف على أنماط الذباب الإلكتروني بشكل أفضل من الإنسان؟<br>أ) نعم، لأنه قادر على تحليل أنماط ضخمة ومتكررة<br>ب) لا يمكنه اكتشاف أي نمط<br>ج) الإنسان دائمًا أدق في التحليل<br>د) لا يعمل إلا على المواضيع السياسية", a: "أ" },
+        { q: "أي مما يلي يعد حقيقة علمية موثقة عن الذباب الإلكتروني؟<br>أ) كل بوت يستطيع إرسال ٥٠٠ تغريدة أو منشور فقط خلال اليوم<br>ب) بعض البوتات تستطيع إنشاء شبكات علاقات اجتماعية كاملة تبدو كأنها علاقات بشرية حقيقية<br>ج) بعض البوتات تستطيع نسخ أسلوب الكتابة للحسابات الشهيرة فقط<br>د) أي حساب يكرر الهاشتاقات يعتبر بوت بنسبة ١٠٠٪", a: "ب" },
+        { q: "عند دمج تقنيات الهندسة الاجتماعية مع استراتيجيات الذباب الإلكتروني، أي إستراتيجية تُعتبر الأكثر خطورة لأنها تزيد قابلية المستخدم لتصديق معلومات مضللة؟<br>أ) خلق تفاعل كبير من حسابات وهمية لإيهام المستخدم أن رأياً معيناً هو رأي الأغلبية<br>ب) إرسال روابط خبيثة مباشرة في الرسائل الخاصة<br>ج) نشر محتوى طويل ومعقد لإرباك المستخدم<br>د) استخدام الذكاء الاصطناعي لصنع صور معدلة فقط", a: "أ" },
+        { q: "إذا تم دمج الذباب الإلكتروني مع خوارزميات توصية المحتوى، أي نتيجة هي الأكثر احتمالاً بسبب انحياز البيانات؟<br>أ) الخوارزمية ستتجاهل محتوى الذباب الإلكتروني<br>ب) الخوارزمية ستعرض المحتوى فقط للمستخدم الذي يتابع نفس الحسابات المضللة<br>ج) المحتوى قد يحصل على دفع غير مقصود لأنه يُرى كتفاعل حقيقي<br>د) الخوارزمية ستتوقف تلقائياً لكشف التلاعب", a: "ج" },
+        { q: "انتشر خبر عن شركة معينة بأن منتجاتها مسرطنة، وبدأت حسابات كثيرة جديدة تنشر نفس الصور والمعلومات الكاذبة بنفس الوقت.<br>أ) شائعة<br>ب) ذباب إلكتروني<br>ج) تقرير علمي<br>د) رأي شخصي", a: "ب" },
+        { q: "ليه حسابات الذباب ما تناقش بالعقل؟<br>أ) لأن الهدف التشتيت مو الإقناع<br>ب) لأن ما عندهم عقل<br>ج) لأن الهدف الإقناع مو التشتيت<br>د) لأن ما عندهم وقت", a: "أ" },
+        { q: "كيف نميز الذباب الإلكتروني عن غيره؟<br>أ) تاريخ إنشاء جديد<br>ب) يستخدم نفس الكلمات والأسلوب<br>ج) موثق<br>د) الإجابة أ و ب صحيحة", a: "د" },
+        { q: "وش أفضل طريقة للتعامل مع الذباب؟<br>أ) التجاهل<br>ب) الغضب والرد بقسوة<br>ج) تشهير رده<br>د) سبه في الخاص", a: "أ" },
+        { q: "ما السبب الرئيسي لاستخدام الذباب الإلكتروني لحسابات كثيرة بأسماء وصور مختلفة؟<br>أ) زيادة فرص الوصول لأكبر عدد من المتابعين<br>ب) إظهار النقاش وكأنه طبيعي ومن عدة أشخاص<br>ج) تجنب مشاركة المحتوى<br>د) تقليل عدد المنشورات المطلوبة يوميا", a: "ب" },
+        { q: "أي مما يلي أقرب توصيفاً للاستراتيجية المتكاملة التي تتبعها المملكة لمواجهة تأثير الذباب الإلكتروني على المجتمع؟<br>أ) الاعتماد فقط على حذف الحسابات المخالفة بدون أي إجراءات أخرى<br>ب) الجمع بين التشريعات، الأمن السيبراني، والتوعية الرقمية للحد من التضليل وتأثيره<br>ج) منع نشر أي محتوى يتعلق بالقضايا العامة داخل المنصات الرقمية<br>د) ترك الموضوع للاستخدام الفردي لأن الرقابة غير ممكنة", a: "ب" },
+        { q: "لماذا يصعب على المستخدم العادي اكتشاف حملات الذباب الإلكتروني حتى لو كان واعيًا نوعًا ما؟<br>أ) لأن الذباب لا يكرر الكلام إطلاقًا<br>ب) لأن الحملات تستفيد من تحيزات العقل البشري مثل “إجماع الأغلبية”<br>ج) لأن المستخدم لا يقرأ أي شيء<br>د) لأن جميع الحسابات تكون موثقة", a: "ب" },
+        { q: "لو كان الذباب الإلكتروني شخصاً يدخل اجتماعاً، ما أول شيء سيقوم به ليغيّر رأيك؟<br>أ) تقديم دليل علمي<br>ب) الصراخ بصوت عالٍ<br>ج) جعل أكثر من شخص يبدو وكأنه يوافقه فوراً<br>د) تغيير مكان الاجتماع", a: "ج" },
+        { q: "لاحظت أن عدة حسابات تهاجم رأيًا معيّن وتستخدم نفس الكلمات التحريضية بالضبط. وش أقرب تفسير؟<br>أ) أسلوب كتابة دارج بين الناس<br>ب) تكرار عفوي بسبب انتشار النقاش<br>ج) حملة منسّقة بأسلوب واحد<br>د) اختلاف لغوي طبيعي", a: "د" },
+        { q: "ظهرت مجموعة حسابات خلال دقائق قليلة، وكلها تتابع بعض وتنشر روابط متشابهة. وش يدل عليه؟<br>أ) صدفة بسبب الاهتمام بنفس الموضوع<br>ب) مجموعة أصدقاء<br>ج) تفاعل طبيعي من الجمهور<br>د) نشاط موجّه أو تشغيل حسابات معًا", a: "د" },
+        { q: "حسابات كثيرة تغيّر موضوع النقاش فجأة من قضية معينة إلى موضوع آخر بدون سبب واضح، وبنفس الأسلوب. وش احتمال هذا السلوك؟<br>أ) محاولة تشتيت منظمة<br>ب) سلوك طبيعي في السوشال ميديا<br>ج) اختلاف مزاج المتابعين<br>د) مجرد حماس زايد", a: "أ" },
+        { q: "في نقاش معيّن، تلاحظ أن الحسابات اللي تدخل تتجنب الإجابات الطويلة، وتستخدم كلمات قصيرة نفسها كل مرة. هذا يوحي بـ؟<br>أ) ناس مستعجلة<br>ب) اختلاف في القدرة على الكتابة<br>ج) وجود قالب ردود جاهز<br>د) تفاعل عشوائي", a: "ج" },
+        { q: "في نقاش عام حول قضية حسّاسة، لاحظت أن مجموعة حسابات بدأت تستخدم نفس “النبرة العاطفية”، مثل المبالغة في التخويف أو خلق شعور بالأزمة، رغم اختلاف كلماتهم بشكل طفيف. وش يدل عليه هذا النمط السلوكي؟<br>أ) تفاعل طبيعي لأن القضية مثيرة للمشاعر<br>ب) اختلاف خلفيات المستخدمين في التعبير<br>ج) استخدام منهج موحّد للتأثير النفسي بهدف دفع الجمهور لاتخاذ موقف محدد<br>د) صدفة ناتجة عن كثرة الحديث حول الموضوع", a: "ج" }
+    ];
+
+    let currentQuestion;
+
+    function newQuestion() {
+        if (questions.length > 0) {
+            currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+            document.getElementById("question").innerHTML = currentQuestion.q;
+            document.getElementById("answer").value = "";
+        }
+    }
+
+    if (localStorage.getItem("alreadyWon") !== "true") {
+        newQuestion();
+    }
+
+    function hideGame() {
+        document.getElementById("gameTitle").style.display = "none";
+        document.getElementById("question").style.display = "none";
+        document.getElementById("answer").style.display = "none";
+        document.getElementById("submitBtn").style.display = "none";
+    }
+
+    document.getElementById("submitBtn").onclick = function() {
+        let userAns = document.getElementById("answer").value.trim();
+        let correctAns = currentQuestion.a;
+
+        if (userAns !== correctAns) {
+            alert("❌ إجابة خاطئة. تأكد من كتابة الحرف الصحيح (أ، ب، ج، د)!");
+            newQuestion();
+            return;
+        }
+
+        let btn = document.getElementById("submitBtn");
+        let loading = document.getElementById("loadingMessage");
+        
+        btn.disabled = true;
+        btn.innerText = "جاري التحقق...";
+        loading.style.display = "block";
+
+        // ============================================
+        // ⚠️ ضعي رابط Web App URL هنا (وليس رابط الشيت)
+        // ============================================
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgpK77o6G6Oxsg3OmA5QBIo9QRmACaIK1WxpW8-Vzv3KlkXBlGyM2M4HotS03xxVZj/exec"; 
+
+        fetch(SCRIPT_URL)
+            .then(response => response.json())
+            .then(data => {
+                loading.style.display = "none";
+                hideGame();
+
+                if (data.status === "success") {
+                    localStorage.setItem("alreadyWon", "true");
+                    document.getElementById("reward").style.display = "flex";
+                } else {
+                    document.getElementById("outMessage").style.display = "block";
+                }
+            })
+            .catch(error => {
+                alert("حدث خطأ في الاتصال بالخادم. تأكدي من صحة رابط الـ Script URL.");
+                console.error('Error:', error);
+                btn.disabled = false;
+                btn.innerText = "تحقق من الإجابة";
+                loading.style.display = "none";
+            });
+    };
+
+    // برمجة زر إعادة الضبط
+    document.getElementById("resetBtn").onclick = function() {
+        if(confirm("هل أنت متأكد من إعادة ضبط اللعبة؟")) {
+            localStorage.removeItem("alreadyWon");
+            location.reload();
+        }
+    };
+};
+</script>
+
+</body>
+</html>
